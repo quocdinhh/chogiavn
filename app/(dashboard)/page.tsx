@@ -9,6 +9,10 @@ import { fuelMockData } from '../services/fuel.mock';
 import { currencyMockData } from '../services/currency.mock';
 import { agriMockData } from '../services/agri.mock';
 import { formatNumber } from '../lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 
 function SectionCard({
   title,
@@ -22,32 +26,23 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className="rounded-xl border overflow-hidden"
-      style={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)' }}
-    >
-      <div
-        className="flex items-center justify-between px-5 py-4 border-b"
-        style={{ borderColor: 'var(--border)' }}
-      >
-        <div className="flex items-center gap-2">
-          <span style={{ color: 'var(--accent-gold)' }}>{icon}</span>
-          <h2 className="font-semibold text-sm" style={{ color: 'var(--foreground)' }}>
-            {title}
-          </h2>
+    <Card className="overflow-hidden">
+      <CardHeader className="px-5 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-accent-gold">{icon}</span>
+            <CardTitle className="text-sm">{title}</CardTitle>
+          </div>
+          <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-xs text-muted-foreground">
+            <Link href={href} className="flex items-center gap-1">
+              Xem tất cả <ArrowRight size={12} />
+            </Link>
+          </Button>
         </div>
-        <Link
-          href={href}
-          className="flex items-center gap-1 text-xs font-medium transition-colors"
-          style={{ color: 'var(--muted-foreground)' }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted-foreground)')}
-        >
-          Xem tất cả <ArrowRight size={12} />
-        </Link>
-      </div>
-      <div className="p-4">{children}</div>
-    </div>
+      </CardHeader>
+      <Separator />
+      <CardContent className="p-4">{children}</CardContent>
+    </Card>
   );
 }
 
@@ -83,9 +78,7 @@ export default function HomePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
         className="rounded-2xl overflow-hidden relative p-6 md:p-8"
-        style={{
-          background: 'linear-gradient(135deg, var(--primary) 0%, #164880 100%)',
-        }}
+        style={{ background: 'linear-gradient(135deg, var(--primary) 0%, #164880 100%)' }}
       >
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
@@ -97,9 +90,7 @@ export default function HomePage() {
           <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
             {t('home.welcome')}
           </h1>
-          <p className="text-white opacity-70 text-sm max-w-lg">
-            {t('home.subtitle')}
-          </p>
+          <p className="text-white opacity-70 text-sm max-w-lg">{t('home.subtitle')}</p>
 
           {/* Quick stats */}
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -114,20 +105,19 @@ export default function HomePage() {
                   <span className="text-white text-xs opacity-70">{s.label}</span>
                 </div>
                 <p className="text-white font-bold text-sm">{s.value}</p>
-                <p
-                  className="text-xs mt-0.5 font-medium"
-                  style={{
-                    color:
-                      s.change.direction === 'up'
-                        ? '#6EE7B7'
-                        : s.change.direction === 'down'
-                        ? '#FCA5A5'
-                        : 'rgba(255,255,255,0.5)',
-                  }}
+                <Badge
+                  variant={
+                    s.change.direction === 'up'
+                      ? 'success'
+                      : s.change.direction === 'down'
+                      ? 'destructive'
+                      : 'secondary'
+                  }
+                  className="mt-1 text-xs"
                 >
                   {s.change.direction === 'up' ? '▲' : s.change.direction === 'down' ? '▼' : '—'}{' '}
                   {Math.abs(s.change.percent).toFixed(2)}%
-                </p>
+                </Badge>
               </div>
             ))}
           </div>

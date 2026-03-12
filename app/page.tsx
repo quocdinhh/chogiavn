@@ -1,6 +1,4 @@
-import { redirect } from 'next/navigation';
+// This file is intentionally empty.
+// The route "/" is handled by app/(dashboard)/page.tsx via Next.js route groups.
+export { default } from './(dashboard)/page';
 
-// Root route redirects to dashboard home (rendered by (dashboard)/page.tsx)
-export default function RootPage() {
-  redirect('/');
-}

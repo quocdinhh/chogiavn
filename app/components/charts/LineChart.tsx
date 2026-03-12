@@ -2,8 +2,9 @@
 
 import dynamic from 'next/dynamic';
 import { ChartDataPoint } from '../../types/market';
-import { useEffect, useRef } from 'react';
-import type Highcharts from 'highcharts';
+import { useRef } from 'react';
+import type { RefObject } from 'react';
+import type { HighchartsReactRefObject } from 'highcharts-react-official';
 
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
@@ -24,14 +25,11 @@ export function LineChart({
   unit = 'đ',
   height = 260,
 }: LineChartProps) {
-  const chartRef = useRef<{ chart: Highcharts.Chart } | null>(null);
+  const chartRef: RefObject<HighchartsReactRefObject | null> = useRef(null);
 
-  const seriesData = data.map((d) => [
-    new Date(d.date).getTime(),
-    d.value,
-  ]);
+  const seriesData = data.map((d) => [new Date(d.date).getTime(), d.value] as [number, number]);
 
-  const options: Highcharts.Options = {
+  const options = {
     chart: {
       type: 'area',
       height,
@@ -54,8 +52,8 @@ export function LineChart({
     yAxis: {
       title: { text: undefined },
       labels: {
-        formatter() {
-          const v = this.value as number;
+        formatter(): string {
+          const v = (this as unknown as { value: number }).value;
           if (v >= 1000) return `${(v / 1000).toFixed(0)}K`;
           return `${v}`;
         },
@@ -64,9 +62,11 @@ export function LineChart({
       gridLineColor: 'var(--border)',
     },
     tooltip: {
-      formatter(this: Highcharts.TooltipFormatterContextObject) {
-        const date = new Date(this.x as number).toLocaleDateString('vi-VN');
-        const val = new Intl.NumberFormat('vi-VN').format(this.y as number);
+      formatter(): string {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const ctx = this as unknown as { x: number; y: number };
+        const date = new Date(ctx.x).toLocaleDateString('vi-VN');
+        const val = new Intl.NumberFormat('vi-VN').format(ctx.y);
         return `<b>${date}</b><br/>${val} ${unit}`;
       },
       backgroundColor: 'var(--card)',
@@ -89,7 +89,7 @@ export function LineChart({
         lineWidth: 2,
         marker: {
           enabled: false,
-          hover: { enabled: true, radius: 4 },
+          states: { hover: { enabled: true, radius: 4 } },
         },
         states: { hover: { lineWidth: 2 } },
       },
@@ -99,24 +99,16 @@ export function LineChart({
     },
   };
 
-  // Highcharts needs to be loaded client-side
   if (typeof window === 'undefined') {
     return (
       <div style={{ height }} className="flex items-center justify-center">
-        <span style={{ color: 'var(--muted-foreground)', fontSize: 13 }}>
-          Đang tải biểu đồ...
-        </span>
+        <span className="text-muted-foreground text-[13px]">Đang tải biểu đồ...</span>
       </div>
     );
   }
 
-  const Highcharts = require('highcharts');
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const HC = require('highcharts');
 
-  return (
-    <HighchartsReact
-      ref={chartRef}
-      highcharts={Highcharts}
-      options={options}
-    />
-  );
+  return <HighchartsReact ref={chartRef} highcharts={HC} options={options} />;
 }

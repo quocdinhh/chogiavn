@@ -21,15 +21,27 @@
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
 
   --color-price-up: var(--price-up);
   --color-price-down: var(--price-down);
   --color-price-neutral: var(--price-neutral);
   --color-accent-gold: var(--accent-gold);
+
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-foreground: var(--sidebar-text);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-accent: var(--sidebar-item-active);
+  --color-sidebar-border: var(--border);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -46,6 +58,12 @@
   /* Brand */
   --primary: #0A2647;
   --primary-foreground: #ffffff;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0A2647;
+  --accent: #F1F5F9;
+  --accent-foreground: #0A2647;
+  --destructive: #EF4444;
+  --ring: #0A2647;
   --accent-gold: #F59E0B;
 
   /* Price colors */
@@ -76,6 +94,12 @@
   /* Brand */
   --primary: #38BDF8;
   --primary-foreground: #0F172A;
+  --secondary: #1E293B;
+  --secondary-foreground: #F1F5F9;
+  --accent: #1E293B;
+  --accent-foreground: #F1F5F9;
+  --destructive: #F87171;
+  --ring: #38BDF8;
   --accent-gold: #FBBF24;
 
   /* Price colors — slightly brighter */
