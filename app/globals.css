@@ -1,26 +1,182 @@
-@import "tailwindcss";
+/* ====================================================
+   Chợ Giá VN — Global Styles
+   Tailwind v4 + CSS Design Tokens
+   ==================================================== */
 
+@import 'tailwindcss';
+
+/* tw-animate-css nếu thêm sau */
+
+/* ── Fonts ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-lexend: 'Lexend', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
 }
 
+/* ── Tailwind theme mapping ── */
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg-surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-price-up: var(--price-up);
+  --color-price-down: var(--price-down);
+  --color-price-neutral: var(--price-neutral);
+  --color-accent-gold: var(--accent-gold);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Dark mode variant ── */
+@custom-variant dark (&:is(.dark *));
+
+/* ── Light mode tokens ── */
+:root {
+  --radius: 0.5rem;
+
+  /* Brand */
+  --primary: #0A2647;
+  --primary-foreground: #ffffff;
+  --accent-gold: #F59E0B;
+
+  /* Price colors */
+  --price-up: #10B981;
+  --price-down: #EF4444;
+  --price-neutral: #6B7280;
+
+  /* Surfaces */
+  --bg-surface: #F8FAFC;
+  --card: #ffffff;
+  --card-foreground: #1E293B;
+  --foreground: #1E293B;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+
+  /* Sidebar */
+  --sidebar-bg: #0A2647;
+  --sidebar-text: #CBD5E1;
+  --sidebar-text-active: #ffffff;
+  --sidebar-item-active: rgba(255,255,255,0.12);
+  --sidebar-icon: #94A3B8;
+}
+
+/* ── Dark mode tokens ── */
+.dark {
+  /* Brand */
+  --primary: #38BDF8;
+  --primary-foreground: #0F172A;
+  --accent-gold: #FBBF24;
+
+  /* Price colors — slightly brighter */
+  --price-up: #34D399;
+  --price-down: #F87171;
+  --price-neutral: #9CA3AF;
+
+  /* Surfaces */
+  --bg-surface: #0F172A;
+  --card: #1E293B;
+  --card-foreground: #F1F5F9;
+  --foreground: #F1F5F9;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+  --border: #334155;
+  --input: #334155;
+
+  /* Sidebar */
+  --sidebar-bg: #0F172A;
+  --sidebar-text: #94A3B8;
+  --sidebar-text-active: #F1F5F9;
+  --sidebar-item-active: rgba(56,189,248,0.15);
+  --sidebar-icon: #64748B;
+}
+
+/* ── Base ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  font-family: var(--font-lexend), Lexend, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--bg-surface);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── Scrollbar ── */
+.ys-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+.ys-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.ys-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+/* ── Price color helpers ── */
+.text-price-up    { color: var(--price-up); }
+.text-price-down  { color: var(--price-down); }
+.text-price-neutral { color: var(--price-neutral); }
+
+/* ── Card hover ── */
+.card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Highcharts ── */
+.highcharts-tooltip-container { z-index: 1000 !important; }
+.highcharts-background { fill: transparent !important; }
+
+/* ── Animations ── */
+@keyframes fadeSlideIn {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-slide-in { animation: fadeSlideIn 250ms ease-out forwards; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+/* ── Table ── */
+.market-table { width: 100%; border-collapse: collapse; }
+.market-table th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.market-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.market-table tr:last-child td { border-bottom: none; }
+.market-table tr:hover td { background-color: var(--muted); }

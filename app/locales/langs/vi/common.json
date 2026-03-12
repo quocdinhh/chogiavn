@@ -1,0 +1,51 @@
+{
+  "common": {
+    "appName": "Chợ Giá VN",
+    "appDescription": "Thông tin giá nhiên liệu, tiền tệ và nông sản Việt Nam",
+    "loading": "Đang tải...",
+    "error": "Có lỗi xảy ra",
+    "noData": "Không có dữ liệu",
+    "updatedAt": "Cập nhật lúc",
+    "seeAll": "Xem tất cả",
+    "priceUp": "Tăng",
+    "priceDown": "Giảm",
+    "noChange": "Không đổi"
+  },
+  "navbar": {
+    "home": "Trang chủ",
+    "fuel": "Nhiên liệu",
+    "currency": "Tỷ giá",
+    "agri": "Nông sản",
+    "overview": "Tổng quan"
+  },
+  "market": {
+    "fuelPrices": "Giá Xăng Dầu",
+    "currencyRates": "Tỷ Giá Ngoại Tệ",
+    "agriPrices": "Giá Nông Sản",
+    "price": "Giá",
+    "change": "Thay đổi",
+    "changePercent": "% Thay đổi",
+    "unit": "Đơn vị",
+    "region": "Khu vực",
+    "category": "Danh mục",
+    "buyRate": "Mua vào",
+    "sellRate": "Bán ra",
+    "transferRate": "Chuyển khoản",
+    "currency": "Tiền tệ",
+    "priceHistory": "Lịch sử giá (30 ngày)",
+    "effectiveDate": "Ngày hiệu lực",
+    "source": "Nguồn: Dữ liệu thị trường",
+    "disclaimer": "Dữ liệu mang tính tham khảo"
+  },
+  "chart": {
+    "price": "Giá (VNĐ)",
+    "date": "Ngày",
+    "loading": "Đang tải biểu đồ..."
+  },
+  "home": {
+    "welcome": "Chào mừng đến Chợ Giá VN",
+    "subtitle": "Theo dõi giá nhiên liệu, tỷ giá ngoại tệ và giá nông sản cập nhật mỗi ngày",
+    "latestUpdates": "Cập nhật mới nhất",
+    "marketOverview": "Tổng quan thị trường"
+  }
+}

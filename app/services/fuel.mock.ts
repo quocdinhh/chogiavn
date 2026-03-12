@@ -1,0 +1,55 @@
+import { FuelPrice } from '../types/market';
+import { generateHistory } from '../lib/utils';
+
+export const fuelMockData: FuelPrice[] = [
+  {
+    id: 'ron95',
+    name: 'Xăng RON 95-III',
+    nameEn: 'RON 95-III Gasoline',
+    unit: 'đồng/lít',
+    price: 21920,
+    change: { value: 330, percent: 1.53, direction: 'up' },
+    updatedAt: '2026-03-12T10:00:00+07:00',
+    history: generateHistory(21920, 30, 0.015),
+  },
+  {
+    id: 'e5ron92',
+    name: 'Xăng E5 RON 92-II',
+    nameEn: 'E5 RON 92-II Gasoline',
+    unit: 'đồng/lít',
+    price: 21310,
+    change: { value: 320, percent: 1.52, direction: 'up' },
+    updatedAt: '2026-03-12T10:00:00+07:00',
+    history: generateHistory(21310, 30, 0.015),
+  },
+  {
+    id: 'diesel',
+    name: 'Dầu Diesel 0.05S-II',
+    nameEn: 'Diesel 0.05S-II',
+    unit: 'đồng/lít',
+    price: 19290,
+    change: { value: -110, percent: -0.57, direction: 'down' },
+    updatedAt: '2026-03-12T10:00:00+07:00',
+    history: generateHistory(19290, 30, 0.012),
+  },
+  {
+    id: 'kerosene',
+    name: 'Dầu Hỏa',
+    nameEn: 'Kerosene',
+    unit: 'đồng/lít',
+    price: 18650,
+    change: { value: -90, percent: -0.48, direction: 'down' },
+    updatedAt: '2026-03-12T10:00:00+07:00',
+    history: generateHistory(18650, 30, 0.01),
+  },
+  {
+    id: 'mazut',
+    name: 'Dầu Mazut 180CST 3.5S',
+    nameEn: 'Mazut 180CST 3.5S',
+    unit: 'đồng/kg',
+    price: 16180,
+    change: { value: 0, percent: 0, direction: 'neutral' },
+    updatedAt: '2026-03-12T10:00:00+07:00',
+    history: generateHistory(16180, 30, 0.01),
+  },
+];

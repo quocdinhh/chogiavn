@@ -1,0 +1,51 @@
+{
+  "common": {
+    "appName": "Chợ Giá VN",
+    "appDescription": "Vietnam Fuel, Currency & Agricultural Price Information",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noData": "No data available",
+    "updatedAt": "Updated at",
+    "seeAll": "See all",
+    "priceUp": "Up",
+    "priceDown": "Down",
+    "noChange": "No change"
+  },
+  "navbar": {
+    "home": "Home",
+    "fuel": "Fuel",
+    "currency": "Exchange Rates",
+    "agri": "Agriculture",
+    "overview": "Overview"
+  },
+  "market": {
+    "fuelPrices": "Fuel Prices",
+    "currencyRates": "Exchange Rates",
+    "agriPrices": "Agricultural Prices",
+    "price": "Price",
+    "change": "Change",
+    "changePercent": "% Change",
+    "unit": "Unit",
+    "region": "Region",
+    "category": "Category",
+    "buyRate": "Buy",
+    "sellRate": "Sell",
+    "transferRate": "Transfer",
+    "currency": "Currency",
+    "priceHistory": "Price History (30 days)",
+    "effectiveDate": "Effective Date",
+    "source": "Source: Market Data",
+    "disclaimer": "Data is for reference only"
+  },
+  "chart": {
+    "price": "Price (VND)",
+    "date": "Date",
+    "loading": "Loading chart..."
+  },
+  "home": {
+    "welcome": "Welcome to Chợ Giá VN",
+    "subtitle": "Track daily fuel prices, currency exchange rates, and agricultural commodity prices in Vietnam",
+    "latestUpdates": "Latest Updates",
+    "marketOverview": "Market Overview"
+  }
+}
